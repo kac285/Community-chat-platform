@@ -31,15 +31,15 @@ export default function RootLayout({
         "bg-white dark:bg-[#313338]"
         )}>
         <ClerkProvider afterSignOutUrl="/">
-          <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem={false}
-          storageKey="discord-theme"
-          >
-            {children}
-          </ThemeProvider>
-        </ClerkProvider>
+  <ThemeProvider
+    attribute="class"
+    defaultTheme="dark"
+    enableSystem={false}
+    storageKey="discord-theme"
+  >
+    {children}
+  </ThemeProvider>
+</ClerkProvider>
       </body>
     </html>
   );
