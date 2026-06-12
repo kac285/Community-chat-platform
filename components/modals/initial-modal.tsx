@@ -15,12 +15,12 @@ import {
 } from "@/components/ui/dialog";
 
 import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage
+    Form,
+    FormControl,
+    FormField,
+    FormItem,
+    FormLabel,
+    FormMessage
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -29,22 +29,22 @@ import { FileUpload } from "../file-upload";
 import { useRouter } from "next/navigation";
 
 const formSchema = z.object({
-  name: z.string().min(1, { 
-    message: "Server name is required." 
-}),
-  imageUrl: z.string().min(1, { 
-    message: "Server image is required."
- })
+    name: z.string().min(1, {
+        message: "Server name is required."
+    }),
+    imageUrl: z.string().min(1, {
+        message: "Server image is required."
+    })
 });
 
 export const InitialModal = () => {
 
-     const [isMounted, setIsMounted] = useState(false);
-     
-     const router = useRouter(); 
-     useEffect(() => {
-     setIsMounted(true);
-     }, []);
+    const [isMounted, setIsMounted] = useState(false);
+
+    const router = useRouter();
+    useEffect(() => {
+        setIsMounted(true);
+    }, []);
 
 
     const form = useForm({
@@ -58,71 +58,71 @@ export const InitialModal = () => {
     const isLoading = form.formState.isSubmitting;
 
     const onSubmit = async (values: z.infer<typeof formSchema>) => {
-        try{
+        try {
             await axios.post("/api/servers", values);
 
             form.reset();
             router.refresh();
             window.location.reload();
-        } catch(error){
+        } catch (error) {
             console.log(error);
         }
     }
 
-    
+
     if (!isMounted) return null;
     return (
         <Dialog open={true}>
             <DialogContent className="bg-white text-black p-0 overflow-hidden">
                 <DialogHeader className="pt-8 px-6 items-center">
                     <DialogTitle className="text-2xl font-bold">
-                     Customize your server
+                        Customize your server
                     </DialogTitle>
                     <DialogDescription className="text-center text-zinc-500">
                         Give your server a personality with a name and an image. You can
                         always change it later.
                     </DialogDescription>
                 </DialogHeader>
-                <Form {... form}>
-                    <form onSubmit={form.handleSubmit(onSubmit)} 
-                    className="space-y-4">
+                <Form {...form}>
+                    <form onSubmit={form.handleSubmit(onSubmit)}
+                        className="space-y-4">
                         <div className="space-y-4 px-6 max-w-sm mx-auto w-full">
                             <div className="flex items-center justify-center text-center">
-                             <FormField
-                                control={form.control}
-                                name="imageUrl"
-                                render={({ field }) => (
-                                    <FormItem className="w-full">
-                                    <FormControl>
-                                        <FileUpload
-                                        endpoint="serverImage"
-                                        value={field.value}
-                                        onChange={field.onChange}
-                                        />
-                                    </FormControl>
-                                    </FormItem>
-                                )}
+                                <FormField
+                                    control={form.control}
+                                    name="imageUrl"
+                                    render={({ field }) => (
+                                        <FormItem className="w-full">
+                                            <FormControl>
+                                                <FileUpload
+                                                    endpoint="serverImage"
+                                                    value={field.value}
+                                                    onChange={field.onChange}
+                                                />
+                                            </FormControl>
+                                        </FormItem>
+                                    )}
                                 />
                             </div>
-                             <FormField
+                            <FormField
                                 control={form.control}
                                 name="name"
                                 render={({ field }) => (
-                                <FormItem className="w-full">
-                                    <FormLabel 
-                                    className="uppercase text-xs font-bold text-zinc-500 dark:text-secondary/70">
-                                    Server Name
-                                    </FormLabel>
-                                    <FormControl>
-                                    <Input
-                                        disabled={isLoading}
-                                        placeholder="Enter server name"
-                                        className="w-full bg-zinc-300/50 border-0 text-black focus-visible:ring-offset-0"
-                                        {...field}
-                                    />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
+                                    <FormItem className="w-full">
+                                        <FormLabel
+                                            className="uppercase text-xs font-bold text-zinc-500 dark:text-secondary/70">
+                                            Server Name
+                                        </FormLabel>
+                                        <FormControl>
+                                            <Input
+                                                disabled={isLoading}
+                                                placeholder="Enter server name"
+                                                className="w-full bg-zinc-300/50 border-0 text-black focus-visible:ring-offset-0"
+                                                {...field}
+                                            />
+                                        </FormControl>
+                                        <FormMessage />
+                                    </FormItem>
                                 )}
                             />
                         </div>
@@ -130,7 +130,7 @@ export const InitialModal = () => {
                             <Button disabled={isLoading} variant="primary">
                                 Create
                             </Button>
-                            </DialogFooter>
+                        </DialogFooter>
                     </form>
 
                 </Form>

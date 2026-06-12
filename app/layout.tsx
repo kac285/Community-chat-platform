@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { ClerkProvider, Show, SignInButton, SignUpButton, UserButton } from '@clerk/nextjs'
 import { Open_Sans } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/providers/theme-provider";
 import { cn } from "@/lib/utils";
+
+import { ThemeProvider } from "@/components/providers/theme-provider";
+import { ModalProvider } from "@/components/providers/modal-provider";
 
 const font = Open_Sans({
   variable: "--font-open-sans",
@@ -26,20 +28,22 @@ export default function RootLayout({
       className={`${font.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className={cn (
+      <body className={cn(
         font.className,
         "bg-white dark:bg-[#313338]"
-        )}>
+      )}>
         <ClerkProvider afterSignOutUrl="/">
-  <ThemeProvider
-    attribute="class"
-    defaultTheme="dark"
-    enableSystem={false}
-    storageKey="discord-theme"
-  >
-    {children}
-  </ThemeProvider>
-</ClerkProvider>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="dark"
+            enableSystem={false}
+            storageKey="discord-theme"
+          >
+            <ModalProvider />
+            {children}
+
+          </ThemeProvider>
+        </ClerkProvider>
       </body>
     </html>
   );

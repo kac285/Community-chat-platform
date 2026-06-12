@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { UserButton } from "@clerk/nextjs";
 
 import { currentProfile } from "@/lib/current-profile"
-import {db} from "@/lib/db"
+import { db } from "@/lib/db"
 
 import { NavigationAction } from "./navigation-action"
 import { NavigationItem } from "./navigation-item";
@@ -12,23 +12,23 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { ModeToggle } from "../mode-toggle";
 
 
-export const NevigationSidebar = async () =>{
+export const NevigationSidebar = async () => {
 
     const profile = await currentProfile();
 
-    if(!profile){
+    if (!profile) {
         return redirect("/");
     }
 
     const servers = await db.server.findMany({
-        where:{
-            members:{
-                some:{
+        where: {
+            members: {
+                some: {
                     profileId: profile.id
                 }
             }
         }
-    
+
     });
 
     return (
@@ -37,7 +37,7 @@ export const NevigationSidebar = async () =>{
             h-full text-primary w-full dark:bg-[#1E1F22] 
             py-3"
         >
-            <NavigationAction/>
+            <NavigationAction />
             <Separator
                 className="h-[2px] bg-zinc-300 dark:bg-zinc-700
                 rounded-md w=10 mx-auto"
@@ -58,11 +58,10 @@ export const NevigationSidebar = async () =>{
 
             <div className="pb-3 mt-auto flex items-cneter flex-col gap-y-4">
                 <ModeToggle />
-                <UserButton 
-                    afterSignOutUrl="/"
+                <UserButton
                     appearance={{
                         elements: {
-                            avatarBox: "h-[48px] w-[48px]" 
+                            avatarBox: "h-[48px] w-[48px]"
                         }
                     }}
                 />

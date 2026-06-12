@@ -45,3 +45,5 @@ next-env.d.ts
 /lib/generated/prisma
 
 .early.coverage
+# clerk configuration (can include secrets)
+/.clerk/
