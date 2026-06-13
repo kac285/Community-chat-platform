@@ -37,12 +37,14 @@ export function ServerChannel({
 
   const onAction = (e: React.MouseEvent, action: ModalType) => {
     e.stopPropagation();
-
     onOpen(action, { channel, server });
+
+    
   };
 
   return (
     <button
+      onClick={onClick}
       className={cn(
         "group px-2 py-2 rounded-md flex items-center gap-x-2 w-full hover:bg-zinc-700/10 dark:hover:bg-zinc-700/50 transition mb-1",
         params?.channelId === channel.id &&
