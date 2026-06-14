@@ -16,14 +16,12 @@ export const NavigationAction = () => {
                 label="Add a server"
             >
                 <button
-                    // FIXED: Added the click handler to trigger the modal store
                     onClick={() => onOpen("createServer")}
                     className="group flex items-center"
                 >
-                    {/* FIXED: Closed the h-[48px] bracket and corrected emerald spelling */}
+                    {}
                     <div className="flex mx-3 h-[48px] w-[48px] rounded-[24px] group-hover:rounded-[16px] transition-all overflow-hidden items-center justify-center bg-background dark:bg-neutral-700 group-hover:bg-emerald-500">
                         <Plus
-                            // FIXED: Corrected emerald spelling for the hover transition
                             className="group-hover:text-white transition text-emerald-500"
                             size={25}
                         />

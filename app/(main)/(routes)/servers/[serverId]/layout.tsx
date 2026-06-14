@@ -20,7 +20,7 @@ const ServerIdLayout = async ({
 
     const { serverId } = await params;
 
-    const server = await db.server.findUnique({
+    const server = await db.server.findFirst({
         where: {
             id: serverId,
             members: {
