@@ -1,4 +1,4 @@
-import { NevigationSidebar } from "@/components/navigation/navigation-sidebar";
+import { NavigationSidebar } from "@/components/navigation/navigation-sidebar";
 
 const MainLayout = async ({
     children
@@ -9,9 +9,7 @@ const MainLayout = async ({
         <div className="h-full">
             <div className="flex h-full w-[72px] 
                 z-30 flex-col fixed inset-y-0 left-0">
-
-                <NevigationSidebar />
-
+                <NavigationSidebar />
             </div>
             <main className="pl-[72px] h-full">
                 {children}

@@ -50,7 +50,6 @@ export function ServerChannel({
         params?.channelId === channel.id &&
           "bg-zinc-700/20 dark:bg-zinc-700"
       )}
-      onClick={onClick}
     >
       <Icon className="flex-shrink-0 w-5 h-5 text-zinc-500 dark:text-zinc-400" />
       <p

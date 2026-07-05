@@ -5,7 +5,7 @@ import {
     SheetTrigger,
 } from "@/components/ui/sheet";
 import { Button } from "./ui/button";
-import { NavigationSidebar, NevigationSidebar } from "./navigation/navigation-sidebar";
+import { NavigationSidebar } from "./navigation/navigation-sidebar";
 import { ServerSidebar } from "./server/server-sidebar";
 
 export const MobileToggle = ({
@@ -22,7 +22,7 @@ export const MobileToggle = ({
             </SheetTrigger>
             <SheetContent side="left" className="p-0 flex gap-0">
                 <div className="w-[72px]">
-                    <NevigationSidebar />
+                    <NavigationSidebar />
                 </div>
                 <ServerSidebar serverId={serverId}/>
 

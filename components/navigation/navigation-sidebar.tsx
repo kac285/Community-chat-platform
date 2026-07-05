@@ -12,7 +12,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { ModeToggle } from "../mode-toggle";
 
 
-export const NevigationSidebar = async () => {
+export const NavigationSidebar = async () => {
 
     const profile = await currentProfile();
 
