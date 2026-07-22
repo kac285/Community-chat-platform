@@ -14,14 +14,31 @@ export const initialProfile = async () => {
         }
     });
 
+    const generateName = () => {
+        if (user.firstName && user.lastName) return `${user.firstName} ${user.lastName}`;
+        if (user.firstName) return user.firstName;
+        if (user.lastName) return user.lastName;
+        if (user.username) return user.username;
+        return user.emailAddresses[0].emailAddress.split('@')[0];
+    };
+
+    const validName = generateName();
+
     if (profile) {
+        if (profile.name === "null null") {
+            const updatedProfile = await db.profile.update({
+                where: { userId: user.id },
+                data: { name: validName }
+            });
+            return updatedProfile;
+        }
         return profile;
     }
 
     const newProfile = await db.profile.create({
         data: {
             userId: user.id,
-            name: `${user.firstName} ${user.lastName}`,
+            name: validName,
             imageUrl: user.imageUrl,
             email: user.emailAddresses[0].emailAddress
         }

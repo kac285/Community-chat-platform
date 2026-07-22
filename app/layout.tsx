@@ -30,10 +30,13 @@ export default function RootLayout({
       className={`${font.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className={cn(
-        font.className,
-        "bg-white dark:bg-[#313338]"
-      )}>
+      <body
+        className={cn(
+          font.className,
+          "bg-white dark:bg-[#313338]"
+        )}
+        suppressHydrationWarning
+      >
         <ClerkProvider afterSignOutUrl="/">
   <ThemeProvider>
     <SocketProvider>
